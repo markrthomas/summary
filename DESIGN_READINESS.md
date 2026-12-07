@@ -2,6 +2,16 @@
 
 **As of:** 2026-11-23 · Owner: Mark Thomas · Status: **program kickoff**
 
+> **Disclaimer: not for use in real hardware as is.** These repositories are design-verification and
+> research projects. Their RTL, testbenches and models are based on industry standards (Arm AMBA
+> AXI/APB/CHI, UCIe, PCI Express and Intel PIPE, CXL, JEDEC DDR/LPDDR5X, DFI, OCP BoW, IEEE 802.3dj,
+> TileLink). None of them may be used in a real hardware project (silicon, FPGA or any shipping
+> product) unless that project meets the requirements of the standards it is based on: obtaining the
+> specifications under their terms, and any membership, licensing, compliance or conformance testing
+> and certification the standards bodies require. Passing the tests in these repos does not establish
+> compliance with any standard. The material is provided as is, without warranty of any kind. Every
+> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+
 This is the workspace-level plan that takes five repos from *functionally complete,
 OSS-verified IP* to **tapeout sign-off** (full path to silicon). It defines the common
 readiness bar (the T-gates), the tooling/PDK reality, the sequencing, and a cross-repo
@@ -11,7 +21,9 @@ gates — see the per-repo plan file linked in the matrix.
 > Companion documents: [`DV_STANDARDS.md`](DV_STANDARDS.md) (the DV gate every repo already
 > meets) and each repo's own plan. This file governs everything *above* the DV gate — the
 > synthesis, timing, low-power, DFT, gate-level and packaging sign-offs that DV_STANDARDS
-> deliberately does not cover.
+> deliberately does not cover. Current per-repo tooling status (dv-swarm-kit version, random
+> regression, Railway metrics) across the 16 RTL/DV repos lives in
+> [`DV_REPOS_STATUS.md`](DV_REPOS_STATUS.md) (snapshot 2026-12-07).
 
 ---
 

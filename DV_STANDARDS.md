@@ -1,5 +1,15 @@
 # DV Standards — RTL Workspace
 
+> **Disclaimer: not for use in real hardware as is.** These repositories are design-verification and
+> research projects. Their RTL, testbenches and models are based on industry standards (Arm AMBA
+> AXI/APB/CHI, UCIe, PCI Express and Intel PIPE, CXL, JEDEC DDR/LPDDR5X, DFI, OCP BoW, IEEE 802.3dj,
+> TileLink). None of them may be used in a real hardware project (silicon, FPGA or any shipping
+> product) unless that project meets the requirements of the standards it is based on: obtaining the
+> specifications under their terms, and any membership, licensing, compliance or conformance testing
+> and certification the standards bodies require. Passing the tests in these repos does not establish
+> compliance with any standard. The material is provided as is, without warranty of any kind. Every
+> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+
 **Applies to:** every RTL/DV repo in the workspace (the `RTL_REPOS` list in the
 root `Makefile`): `IP-axi-to-2apbs`, `IP-ucie-rdi-to-pcie-pipe`, `axi4_to_dfi_ddr`,
 `chi-to-bow-bridge`, `ucie-cxl-bridge`, `tilelink_to_AXI4`, `cxl_lpddr5x_bridge`,
