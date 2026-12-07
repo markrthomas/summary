@@ -16,7 +16,7 @@
 
 **Snapshot dates** here (the **inspected on** line, maintenance section headings, and **Verification stamp**) use **this workstation's local calendar day** — i.e. what `date` reports under your current **`TZ`** / system clock — **not** UTC, unless a note says otherwise.
 
-This directory contains 21 Git repositories. The notes below reflect each repo's local `README.md`, top-level files, and Git status as inspected on **2026-08-27**.
+This directory contains 9 Git repositories. The notes below reflect each repo's local `README.md`, top-level files, and Git status as inspected on **2026-12-07**.
 
 ## 2026-10-13 make-target consistency sweep
 
@@ -36,16 +36,16 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 
 ## At a glance
 
-- `IP-axi-to-2apbs`: AXI to dual-APB4 bridge RTL. Stack: Verilog, Icarus, UVM. State: `main`, dirty. Plan: `doc/PLAN.md`.
+- `IP-axi-to-2apbs`: AXI to dual-APB4 bridge RTL. Stack: Verilog, Icarus, UVM. State: `setup/codespace`, clean. Plan: `doc/PLAN.md`.
 - `IP-ucie-rdi-to-pcie-pipe`: UCIe RDI to PCIe PIPE bridge RTL. Stack: SystemVerilog, Verilator, vendor simulators. State: `main`, clean. Plan: `docs/verification_plan.md`.
 - `MiT_capstone_beetle_kill`: Forest bark beetle object detection. Stack: Python, PyTorch, pytest. State: `main`, clean. Plan: `docs/PLAN.md`.
 - `apb-to-mem-all-py`: APB byte-wide 32K memory RTL + PyUVM testbench driven entirely by **pytest** (cocotb runner API). Derivative of `uvm_review`. Stack: Verilog, cocotb/PyUVM, pytest, Icarus, Verilator. State: `main`, clean. Plan: `docs/TUTORIAL.md` (no PLAN.md).
 - `apb-to-mem-bazel`: APB byte-wide 32K memory RTL + PyUVM testbench driven by **Bazel** (Starlark test rules over the cocotb runner). Derivative of `uvm_review`. Stack: Verilog, cocotb/PyUVM, Bazel/Starlark, Icarus, Verilator. State: `wave-launch-gtkwave`, dirty. Plan: `docs/TUTORIAL.md` (no PLAN.md).
-- `axi-on-ucie-to-mem`: AXI4-Lite transported over an AXI-over-UCIe (AoU) link to an AXI-Lite memory, cross-checked in five DV environments. Stack: Verilog, cocotb/PyUVM, Icarus, Verilator, SystemC, UVM. State: `main`, clean except untracked `docs/SCAN_ISSUES.md`. Plan: `docs/PLAN.md`.
+- `axi-on-ucie-to-mem`: AXI4-Lite transported over an AXI-over-UCIe (AoU) link to an AXI-Lite memory, cross-checked in five DV environments. Stack: Verilog, cocotb/PyUVM, Icarus, Verilator, SystemC, UVM. State: `main`, clean. Plan: `docs/PLAN.md`.
 - `eth-dj-pcie-pipe7_1-bridge`: IEEE 802.3dj Ethernet MAC/PCS packet interface to PCIe PIPE 7.1 (PAM4 baseline, Gen6 FLIT) bridge; M0 scaffold with a green `make regress`. Stack: SystemVerilog, Icarus, Verilator, SystemC, cocotb/PyUVM, UVM. State: `main`. Plan: `docs/PLAN.md`.
-- `eth-dj-to-pcie-pipe-bridge`: the same 802.3dj-to-PIPE 7.1 bridge, first cut complete (M0–M7): Tx + Rx datapaths, PIPE control plane, five DV environments agreeing on a shared scenario set, CI, metrics dashboard. Stack: SystemVerilog, Icarus, Verilator, SystemC, cocotb/PyUVM, UVM, SymbiYosys. State: `main`. Plan: `docs/PLAN.md`.
-- `ucie2-pipe7-bridge`: UCIe 2.0 FDI to PCIe PIPE 7.1 MAC-facing bridge (Gen5 + Gen6), verified by two cycle-accurate testbenches (PyUVM and SV UVM-on-Verilator) with a byte-identical trace cross-check. Stack: SystemVerilog, Verilator, cocotb/PyUVM, UVM, SymbiYosys. State: `main`. Plan: `PLAN.md` (+ `docs/phase_i_design_completion.md`).
-- `axi4_to_dfi_ddr`: AXI4 to DFI / DDR bridge RTL. Stack: Verilog, Icarus, Verilator, Yosys, Pandoc, optional VCS/UVM DV. State: `main`, clean except untracked `doc/REFERENCE_SWARM_AUDIT.md`. Plan: `doc/FULL_FUNCTIONALITY_PLAN.md`.
+- `eth-dj-to-pcie-pipe-bridge`: the same 802.3dj-to-PIPE 7.1 bridge, first cut complete (M0–M7): Tx + Rx datapaths, PIPE control plane, five DV environments agreeing on a shared scenario set, CI, metrics dashboard. Stack: SystemVerilog, Icarus, Verilator, SystemC, cocotb/PyUVM, UVM, SymbiYosys. State: `main`, dirty. Plan: `docs/PLAN.md`.
+- `ucie2-pipe7-bridge`: UCIe 2.0 FDI to PCIe PIPE 7.1 MAC-facing bridge (Gen5 + Gen6), verified by two cycle-accurate testbenches (PyUVM and SV UVM-on-Verilator) with a byte-identical trace cross-check. Stack: SystemVerilog, Verilator, cocotb/PyUVM, UVM, SymbiYosys. State: `main`, clean. Plan: `PLAN.md` (+ `docs/phase_i_design_completion.md`).
+- `axi4_to_dfi_ddr`: AXI4 to DFI / DDR bridge RTL. Stack: Verilog, Icarus, Verilator, Yosys, Pandoc, optional VCS/UVM DV. State: `main`, dirty. Plan: `doc/FULL_FUNCTIONALITY_PLAN.md`.
 - `chi-to-bow-bridge`: CHI to BoW bridge starter. Stack: Verilog, Cocotb, Icarus, integration + **`vlate_bench`** Verilator TB, optional **`uvm_bench`** VCS/UVM, Pandoc/XeLaTeX PDFs. State: `rtl/req-data-sequencing`, dirty. Plan: `docs/PLAN.md`.
 - `chi-to-cxl-bridge`: CHI to CXL.mem bridge RTL (compact 64-bit protocol abstraction). Stack: Verilog/SystemVerilog, Icarus, Verilator, SymbiYosys, cocotb. State: `main`, dirty. Plan: `doc/PLAN.md`.
 - `chi-to-ucie-bridge`: CHI to UCIe adapter-link bridge (Phase 1 RTL scaffold + UVM TB underway). Stack: Verilog/SystemVerilog, Icarus, Verilator, UVM. State: `master`, clean. Plan: `doc/PLAN.md`.
@@ -56,7 +56,7 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 - `riscv_test_asm_qemu`: RISC-V cross-compile and QEMU experiments. Stack: RISC-V GNU toolchain, QEMU. State: `master`, clean. Plan: `docs/PLAN.md`.
 - `si5_prep`: AXI4-Lite slave RTL + full UVM TB (interview prep). Stack: SystemVerilog, UVM, Xcelium/Questa/VCS, Icarus, Verilator, JasperGold/VC Formal. State: `main`, clean. Plan: `PLAN.md`.
 - `snn-crossbar-model`: Spiking neural network crossbar model. Stack: Python, PyTorch, C++, SystemC, Verilog, pytest. State: `main`, clean except untracked `NOTES`. Plan: `doc/roadmap.md`.
-- `tilelink_to_AXI4`: TileLink → AXI4/AXI4-Lite + TL-C bridges in Chisel (TLCToCHI Issue-E in progress). Stack: Chisel, Verilator C++ TB, SymbiYosys, cocotb. State: `main`, dirty. Plan: `doc/PLAN.md` (+ `doc/CHI_PLAN.md`).
+- `tilelink_to_AXI4`: TileLink → AXI4/AXI4-Lite + TL-C bridges in Chisel (TLCToCHI Issue-E in progress). Stack: Chisel, Verilator C++ TB, SymbiYosys, cocotb. State: `main`, clean. Plan: `doc/PLAN.md` (+ `doc/CHI_PLAN.md`).
 - `ucie-cxl-bridge`: UCIe to CXL bridge RTL (Phases 1–6). Stack: Verilog/SystemVerilog, Icarus, Verilator, SymbiYosys. State: `main`, clean. Plan: `doc/PLAN.md`.
 - `ucie_rdi_to_pcie6_pipe7`: UCIe 1.0 RDI ↔ PCIe 6.x / PIPE 7.1 MAC-facing bridge IP (Gen5 + Gen6). Stack: SystemVerilog, Icarus, Verilator. State: `main`, clean. Plan: `PLAN.md` (+ `docs/verification_plan.md`).
 - `uvm_review`: APB byte-wide 32K memory (`apb_mem`) RTL + PyUVM testbench with a license-gated SystemVerilog UVM mirror. Stack: Verilog, cocotb/PyUVM, SystemVerilog UVM, Icarus, Verilator. State: `main`, clean. Plan: `NOTES.md` (no PLAN.md).
@@ -67,8 +67,8 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 
 - Purpose: AXI to 2× APB4 bridge RTL with self-checking testbenches.
 - Highlights: separate simple and burst bridge variants, APB read wait-state test sweeps (`make test-simple-ws-sweep`), bridge design contract in `doc/design_contract.md`, UVM README maps / PDF-oriented trees, **`readme-md-pdfs`** Make target.
-- Current state: `main` aligned with `origin/main`; **dirty** (7 uncommitted change(s)); **untracked** `.github/workflows/verilator-sim.yml`, `uvm/vlt/` locally.
-- Last commit: `e0bf6ed` — "Merge PR #1: burst WLAST fix, PyUVM TB, coverage/perf tooling, docs".
+- Current state: clean working tree on `setup/codespace`.
+- Last commit: `3d5b528` — "devcontainer: add sshd feature for gh codespace ssh and status".
 - **Plan (`doc/PLAN.md`):** Near-term — UVM sequence/scoreboard closure, negative protocol-error tests, `make ci` + GitHub Actions gate. Medium-term — SymbiYosys formal (APB4 handshake + AXI ordering + no-deadlock), burst-length sweep, dual-slave stress. Long-term — AXI4 QoS/ID tagging, APB3 compatibility mode, synthesis flow.
 
 ### `IP-ucie-rdi-to-pcie-pipe`
@@ -108,16 +108,16 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 
 - Purpose: AXI4-Lite transported over an **AXI-over-UCIe (AoU)** link (modeled UCIe streaming/FDI) to a far-side AXI4-Lite SRAM memory. Sibling project to `uvm_review`.
 - Highlights: verified in **five DV environments** — cocotb + PyUVM, Icarus, Verilator, SystemC, and a license-gated SystemVerilog UVM mirror — all cross-checking the same design against the same reference-memory model; AoU Basic Profile message set; digital-only OSS toolchain; GitHub Actions CI.
-- Current state: `main` aligned with `origin/main`; **untracked** `docs/SCAN_ISSUES.md` locally.
-- Last commit: `0318333` — "chore: reset SWARM_PLAN to draft (F3 metrics DB + dashboard landed in #36) (#37)".
+- Current state: clean working tree on `main`.
+- Last commit: `f068511` — "metrics: import 1 Railway run(s) from metrics-data (make railway-import) (#73)".
 - **Plan (`docs/PLAN.md`):** builds the RTL plus the five DV environments over the AoU link; see the plan for phase breakdown and the swarm task contracts.
 
 ### `axi4_to_dfi_ddr`
 
 - Purpose: AXI4 slave to JEDEC DFI-style bridge for a DDR PHY / memory-controller path.
 - Highlights: gray-code async FIFOs for CDC, open-page SDRAM scheduler with per-bank PRE/ACT/CAS timing (`MC_T_RP`, `MC_T_RCD`, `MC_T_RAS`, `MC_T_WR`), optional refresh walk, AXI SLVERR error paths, elaboration-time parameter checks, Verilator lint, Yosys synthesis/formal hooks, generated PDF/HTML design spec, full-functionality roadmap (`doc/FULL_FUNCTIONALITY_PLAN.md`), **UVM DV environment for VCS**.
-- Current state: `main` aligned with `origin/main`; **untracked** `doc/REFERENCE_SWARM_AUDIT.md` locally.
-- Last commit: `3687573` — "swarm: add issue-driven task contracts".
+- Current state: `main` aligned with `origin/main`; **dirty** (2 uncommitted change(s)).
+- Last commit: `3643ca5` — "Merge pull request #32 from markrthomas/swarm/2026-12-04-kit-v0.7.0".
 - **Plan (`doc/FULL_FUNCTIONALITY_PLAN.md`):** Phase 1 (active) — CDC and response-ordering hardening (FIFO formal, SLVERR queue, second-simulator). Phase 2 — module split (AXI front-end, CDC queues, scheduler, DFI adapter). Phase 3 — AXI feature completion (INCR bursts, narrow/unaligned, FIXED/WRAP). Phase 4 — JEDEC scheduling (tRFC, tRRD, tFAW, bank-group, REF). Phase 5 — DFI fidelity (phase lanes, update/LP handshakes). Phase 6 — verification infrastructure (SVAs, randomized seeds, coverage). Phase 7 — synthesis and integration readiness.
 
 ### `chi-to-bow-bridge`
@@ -165,7 +165,7 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 - Purpose: bridge RTL translating CXL.mem (M2S/S2M) traffic to an LPDDR5X-style memory interface with credit-based flow control and clock-domain crossing.
 - Highlights: `async_fifo` Gray-pointer CDC, `credit_counter` / `credit_pulse_sync` flow control, `reset_sync` / `reset_drain` reset handling, per-message CRC validation with bad-CRC reject; OSS DV stack — Icarus self-checking directed TB (opcodes, error injection, 1:1/2:1/1:3 clock ratios, backpressure stress), 12 cocotb UVM-equivalent tests, SymbiYosys BMC+cover on `credit_counter` / `reset_drain` / bridge top (6/6 PASS), Verilator C++ coverage harness at 96.9% line coverage, concurrent SVA on all four valid/ready interfaces (Verilator `--assert` + proven in formal); root `Makefile` (`lint/sim/regress/coverage/sva/formal/ci`) + `.github/workflows/ci.yml`.
 - Current state: clean working tree on `main`.
-- Last commit: `997bde7` — "perf: FR-FCFS reordering + read-priority write buffer in LPDDR5X model [plan: perf-model FR-FCFS/write-buffer]".
+- Last commit: `d06459f` — "Merge pull request #29 from markrthomas/swarm/2026-12-06-hardware-disclaimer".
 - **Plan (`doc/PLAN.md`):** Near-term — close the residual ~3% coverage (defensive default branches), extended bad-CRC / credit-underflow negatives. Medium-term — raise bridge BMC depth past 16 via k-induction, populate the VCS UVM bench. Long-term — LPDDR5X bank/timing scheduler model, synthesis/timing hooks, Pandoc design-spec PDF.
 
 ### `pc-wsl-github-starter`
@@ -204,8 +204,8 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 
 - Purpose: TileLink → AXI4 / AXI4-Lite / TL-C → CHI bridges, written in Chisel and verified with a Verilator C++ testbench, SymbiYosys formal proofs, and cocotb.
 - Highlights: **TLUHToAXI4** (TL-UH → AXI4 master; `Get`/`PutFullData`/`PutPartialData`/`Hint`/`ArithmeticData`/`LogicalData`; up to 64-byte bursts on a 64-bit data path; `source` → AXI ID); **TLULToAXILite** (TL-UL → AXI4-Lite control-plane bridge, single-beat 32/64-bit); **TLUCToAXI4** (TL-C wire shape without coherence; full TL-UH set + `AcquireBlock`/`AcquirePerm`/`Release`/`ReleaseData`, grants Tip on Acquire, TL-B tied off); **TLCToCHI** in progress — Stage 1 of 7 landed (CHI Issue-E RN-F coherent path, snoops, dirty writeback, GrantAck). CI pinned to OSS CAD Suite **2026-04-13** (Verilator 5.047).
-- Current state: `main` aligned with `origin/main`; **dirty** (3 uncommitted change(s)); **untracked** `build_decoder/`, `test/cpp/tb_decoder.cpp`, `verification/formal/tldecoder.sby`, `verification/formal/tldecoder/`, and 2 more locally.
-- Last commit: `0df231a` — "CI: pin OSS CAD Suite to 2026-04-13 (Verilator 5.047)".
+- Current state: clean working tree on `main`.
+- Last commit: `d8f6750` — "feat(signoff): T6 PPA + T7 IP-XACT packaging (3 bridge tops) (#18)".
 - **Plan (`doc/PLAN.md` + `doc/CHI_PLAN.md`):** Near-term — TLCToCHI Stage 2 functional behavior (Acquire/Probe/Grant flows past the skeleton), formal coverage on the three completed bridges. Medium-term — TLCToCHI Stages 3–7 (snoop pipeline, dirty writeback, GrantAck flow, multi-core soak). Long-term — performance modeling (throughput vs FIFO depth), gate-level co-simulation, integration with a Chipyard / Rocket-Chip top.
 
 ### `ucie-cxl-bridge`
@@ -221,7 +221,7 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 - Purpose: UCIe 1.0 RDI ↔ **PCIe 6.x / PIPE 7.1 MAC-facing** bridge IP (Gen5 + Gen6) — the bridge plays the MAC/controller role and talks to a PIPE PHY over the SerDes Architecture async interface (8-bit M2P/P2M message bus). Ground-up successor to an earlier UCIe-RDI-to-generic-stub CDC bridge.
 - Highlights: real PIPE 7.1 MAC-facing downstream port; **Gen5 (32 GT/s, 128b/130b)** and **Gen6 (64 GT/s, PAM4 FLIT)** support; phased closure plan executed one numbered item per commit; Item 0 spec cross-check reconciled placeholder constants against the controlled Intel PIPE 7.1 spec; integrated IP complete (cores items 1–15 + integration).
 - Current state: clean working tree on `main`.
-- Last commit: `6cde3ac` — "ci: inline OSS CAD Suite retry per job (fix degraded wretry lifecycle)".
+- Last commit: `848d940` — "dv: run the UVM env on open-source Verilator (PLAN item 57) (#30)".
 - **Plan (`PLAN.md` + `docs/verification_plan.md`):** portable phased blueprint (one item per commit) driving the Gen5/Gen6 MAC-facing bridge to closure; verification plan covers the DV strategy.
 
 ### `uvm_review`
