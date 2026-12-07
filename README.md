@@ -1,5 +1,19 @@
 # Project Repositories Summary
 
+> **Disclaimer: not for use in real hardware as is.** These repositories are design-verification and
+> research projects. Their RTL, testbenches and models are based on industry standards (Arm AMBA
+> AXI/APB/CHI, UCIe, PCI Express and Intel PIPE, CXL, JEDEC DDR/LPDDR5X, DFI, OCP BoW, IEEE 802.3dj,
+> TileLink). None of them may be used in a real hardware project (silicon, FPGA or any shipping
+> product) unless that project meets the requirements of the standards it is based on: obtaining the
+> specifications under their terms, and any membership, licensing, compliance or conformance testing
+> and certification the standards bodies require. Passing the tests in these repos does not establish
+> compliance with any standard. The material is provided as is, without warranty of any kind. Every
+> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+>
+> Current status of the 16 RTL/DV repos and the shared `dv-swarm-kit` (kit version, random
+> regression, Railway metrics) is tracked in [`DV_REPOS_STATUS.md`](DV_REPOS_STATUS.md)
+> (snapshot 2026-12-07).
+
 **Snapshot dates** here (the **inspected on** line, maintenance section headings, and **Verification stamp**) use **this workstation's local calendar day** — i.e. what `date` reports under your current **`TZ`** / system clock — **not** UTC, unless a note says otherwise.
 
 This directory contains 21 Git repositories. The notes below reflect each repo's local `README.md`, top-level files, and Git status as inspected on **2026-08-27**.
