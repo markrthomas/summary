@@ -7,15 +7,17 @@
 > product) unless that project meets the requirements of the standards it is based on: obtaining the
 > specifications under their terms, and any membership, licensing, compliance or conformance testing
 > and certification the standards bodies require. Passing the tests in these repos does not establish
-> compliance with any standard. The material is provided as is, without warranty of any kind. Every
-> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+> compliance with any standard. The material is provided as is, without warranty of any kind. The README
+> of each of the 16 kit repos carries the same disclaimer, naming its own standards (merged
+> 2026-12-06); `uvm_review`, `si5_prep` and `eth-dj-pcie-pipe7_1-bridge` do not yet.
 
 **Applies to:** every RTL/DV repo in the workspace (the `RTL_REPOS` list in the
 root `Makefile`): `IP-axi-to-2apbs`, `IP-ucie-rdi-to-pcie-pipe`, `axi4_to_dfi_ddr`,
 `chi-to-bow-bridge`, `ucie-cxl-bridge`, `tilelink_to_AXI4`, `cxl_lpddr5x_bridge`,
 `chi-to-cxl-bridge`, `chi-to-ucie-bridge`, `ucie_rdi_to_pcie6_pipe7`, `si5_prep`,
 `axi-on-ucie-to-mem`, `ucie2-pipe7-bridge`, `eth-dj-to-pcie-pipe-bridge`,
-`eth-dj-pcie-pipe7_1-bridge`, `uvm_review`, `apb-to-mem-all-py`, `apb-to-mem-bazel`
+`eth-dj-pcie-pipe7_1-bridge`, `uvm_review`, `apb-to-mem-all-py`, `apb-to-mem-bazel`,
+`pcie-on-ucie-3d`
 
 ---
 
@@ -84,7 +86,8 @@ A repo adopts the standard by vendoring `tools/check_tools.sh` (driven by
 ### Implementation status (2026-10-13 — target-name sweep)
 
 All 18 repos now define every standard target and default to `help`
-(`make audit` reports no target warnings). Behaviour behind each name still differs
+(`make audit` reports no target warnings). `pcie-on-ucie-3d`, added to `RTL_REPOS` on
+2026-12-07, already defines all of them (checked on GitHub `main`; `make audit` not re-run). Behaviour behind each name still differs
 by repo (the aggregates are supersets of the minimum above); the points below are the
 per-repo specifics worth knowing.
 
@@ -108,6 +111,7 @@ per-repo specifics worth knowing.
 | uvm_review | `test-random` | n/a stub | `sim` was a no-op (matched `sim/` dir); now `test` |
 | apb-to-mem-all-py | `test-random` | n/a stub | pytest-driven |
 | apb-to-mem-bazel | `test-random` | n/a stub | Bazel-driven |
+| pcie-on-ucie-3d | directed stress (`dv/vlt`, `STRESS_SEEDS`) | SymbiYosys, sby-guarded | added 2026-12-07; `ci` = `regress coverage formal crosscheck rr-replay` |
 
 ------|------|-----|---------|----------|--------|----|-------------|
 | IP-axi-to-2apbs | ✓ | ✓ | ✓ | ✓ (Verilator C++) | ✓ (SymbiYosys) | ✓ | ✓ coverage job |
@@ -145,6 +149,24 @@ All jobs run on `ubuntu-latest` (or inside the repo's toolchain image, whose
   (reachability) tasks in each `.sby`.
 - **Properties:** kept in a dedicated `*_props.sv` or inline `formal` blocks
   gated on `` `ifdef FORMAL ``.
+
+---
+
+## Metrics + dashboard standard
+
+Every repo carrying `dv-swarm-kit` gets the kit's metrics flow (kit-owned code under
+`metrics/`; the repo's `metrics/metrics.json` says what it measures):
+
+- `make metrics` runs and times `METRICS_FLOWS`, parses the real artifacts, and writes
+  `metrics/metrics.db`; `make dashboard` renders `metrics/dashboard.html` (self-contained).
+- Every value is `measured`, `estimated` or `not_attributable`; a missing artifact is
+  `NOT_RUN`, never filled in. A skip is not a pass.
+- **Metrics are never on the gate** — not in `regress`/`check`/`ci`, and no DV env does
+  extra work to produce a number.
+- With `METRICS=yes` in `.claude/swarm.env`, the Railway batch runs `make metrics` and
+  publishes each run to the repo's `metrics-data` branch; the daily `metrics-import`
+  workflow opens a PR that brings new runs into the committed `metrics.db` / dashboard.
+- Status per repo: `DV_REPOS_STATUS.md`.
 
 ---
 

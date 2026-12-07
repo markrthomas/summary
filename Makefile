@@ -8,7 +8,7 @@ RTL_REPOS := IP-axi-to-2apbs IP-ucie-rdi-to-pcie-pipe axi4_to_dfi_ddr chi-to-bow
              ucie-cxl-bridge tilelink_to_AXI4 cxl_lpddr5x_bridge chi-to-cxl-bridge \
              chi-to-ucie-bridge ucie_rdi_to_pcie6_pipe7 si5_prep axi-on-ucie-to-mem \
              ucie2-pipe7-bridge eth-dj-to-pcie-pipe-bridge eth-dj-pcie-pipe7_1-bridge \
-             uvm_review apb-to-mem-all-py apb-to-mem-bazel
+             uvm_review apb-to-mem-all-py apb-to-mem-bazel pcie-on-ucie-3d
 
 SRC := README.md
 PDF_SRC := .README.report.md

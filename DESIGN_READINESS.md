@@ -9,8 +9,9 @@
 > product) unless that project meets the requirements of the standards it is based on: obtaining the
 > specifications under their terms, and any membership, licensing, compliance or conformance testing
 > and certification the standards bodies require. Passing the tests in these repos does not establish
-> compliance with any standard. The material is provided as is, without warranty of any kind. Every
-> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+> compliance with any standard. The material is provided as is, without warranty of any kind. The README
+> of each of the 16 kit repos carries the same disclaimer, naming its own standards (merged
+> 2026-12-06); `uvm_review`, `si5_prep` and `eth-dj-pcie-pipe7_1-bridge` do not yet.
 
 This is the workspace-level plan that takes five repos from *functionally complete,
 OSS-verified IP* to **tapeout sign-off** (full path to silicon). It defines the common
@@ -149,7 +150,7 @@ Legend: ✅ passed (artifact) · ◑ authored-not-run (T-pending) · ◐ partial
 | **T2** STA | ◑ SDC+STA (needs-pdk) | ◑ SDC+STA | ◑ SDC+STA | ◑ SDC+STA | ◑ SDC+STA |
 | **T3** low-power | ◑ authored UPF + P0→P2 test | ◐ UPF + OSS lint (`make lp`) | ◐ single-domain UPF + lint (`make lp`) | ◐ UPF + OSS lint (`make lp`) | ◐ UPF + OSS lint (`make lp`) |
 | **T4** DFT | ◐ scan-ready (`make dft`) | ◐ scan-ready (`make dft`) | ◐ scan-ready (`make dft`) | ◐ scan-ready (`make dft`) | ◐ scan-ready (`make dft`) |
-| **T5** verif sign-off | ◑ UVM/VCS authored; 98.3% line + 100% fcov on OSS | ◐ directed+FIFO BMC | ◐ 95.1% + formal | ◑ UVM-on-Vl green; 100% line; formal S+L | ◑ 100% line; unbounded formal prove; UVM authored |
+| **T5** verif sign-off | ◑ UVM/VCS authored; UVM env runs license-free on Verilator 5.050 (5/5 tests, CI dispatch-only, 2026-12-02); 98.3% line + 100% fcov on OSS | ◐ directed+FIFO BMC | ◐ 95.1% + formal | ◑ UVM-on-Vl green; 100% line; formal S+L | ◑ 100% line; unbounded formal prove; UVM authored |
 | **T6** GLS + PPA | ☐ (slang; Actions-quota) | ◐ `make gls`+`make ppa` (chparam override) | ◐ `make ppa` (3 tops); GLS=Verilator recipe | ◐ `make gls`+`make ppa` (pathfind) | ◐ `make ppa`; GLS needs-pdk (dual-clk RAM X) |
 | **T7** integration/pkg | ☐ | ◐ IP-XACT+guide, `make pkg` (71/71) | ◐ IP-XACT+guide, `make pkg` (53/36/68) | ◐ IP-XACT+guide, `make pkg` (pathfind) | ◐ IP-XACT+guide, `make pkg` (22/22) |
 

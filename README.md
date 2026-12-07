@@ -7,12 +7,14 @@
 > product) unless that project meets the requirements of the standards it is based on: obtaining the
 > specifications under their terms, and any membership, licensing, compliance or conformance testing
 > and certification the standards bodies require. Passing the tests in these repos does not establish
-> compliance with any standard. The material is provided as is, without warranty of any kind. Every
-> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+> compliance with any standard. The material is provided as is, without warranty of any kind. The README
+> of each of the 16 kit repos carries the same disclaimer, naming its own standards (merged
+> 2026-12-06); `uvm_review`, `si5_prep` and `eth-dj-pcie-pipe7_1-bridge` do not yet.
 >
 > Current status of the 16 RTL/DV repos and the shared `dv-swarm-kit` (kit version, random
 > regression, Railway metrics) is tracked in [`DV_REPOS_STATUS.md`](DV_REPOS_STATUS.md)
-> (snapshot 2026-12-07).
+> (snapshot 2026-12-07); the GitHub-side state of every listed repo is in
+> [GitHub snapshot](#github-snapshot-2026-12-07) below.
 
 **Snapshot dates** here (the **inspected on** line, maintenance section headings, and **Verification stamp**) use **this workstation's local calendar day** — i.e. what `date` reports under your current **`TZ`** / system clock — **not** UTC, unless a note says otherwise.
 
@@ -44,6 +46,7 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 - `axi-on-ucie-to-mem`: AXI4-Lite transported over an AXI-over-UCIe (AoU) link to an AXI-Lite memory, cross-checked in five DV environments. Stack: Verilog, cocotb/PyUVM, Icarus, Verilator, SystemC, UVM. State: `main`, clean. Plan: `docs/PLAN.md`.
 - `eth-dj-pcie-pipe7_1-bridge`: IEEE 802.3dj Ethernet MAC/PCS packet interface to PCIe PIPE 7.1 (PAM4 baseline, Gen6 FLIT) bridge; M0 scaffold with a green `make regress`. Stack: SystemVerilog, Icarus, Verilator, SystemC, cocotb/PyUVM, UVM. State: `main`. Plan: `docs/PLAN.md`.
 - `eth-dj-to-pcie-pipe-bridge`: the same 802.3dj-to-PIPE 7.1 bridge, first cut complete (M0–M7): Tx + Rx datapaths, PIPE control plane, five DV environments agreeing on a shared scenario set, CI, metrics dashboard. Stack: SystemVerilog, Icarus, Verilator, SystemC, cocotb/PyUVM, UVM, SymbiYosys. State: `main`, dirty. Plan: `docs/PLAN.md`.
+- `pcie-on-ucie-3d`: PCIe 6 256B FLIT ⇄ UCIe-3D raw-mode adapter (UCIe 3.0, vertical die-to-die), five DV environments cross-checked byte-exact against one Python golden model; at close-out (M7 + M8). Stack: SystemVerilog, Icarus, Verilator, SystemC, cocotb/PyUVM, UVM, SymbiYosys. State: `main`, clean. Plan: `docs/PLAN.md` (+ `docs/AGENT_HANDOFF.md`).
 - `ucie2-pipe7-bridge`: UCIe 2.0 FDI to PCIe PIPE 7.1 MAC-facing bridge (Gen5 + Gen6), verified by two cycle-accurate testbenches (PyUVM and SV UVM-on-Verilator) with a byte-identical trace cross-check. Stack: SystemVerilog, Verilator, cocotb/PyUVM, UVM, SymbiYosys. State: `main`, clean. Plan: `PLAN.md` (+ `docs/phase_i_design_completion.md`).
 - `axi4_to_dfi_ddr`: AXI4 to DFI / DDR bridge RTL. Stack: Verilog, Icarus, Verilator, Yosys, Pandoc, optional VCS/UVM DV. State: `main`, dirty. Plan: `doc/FULL_FUNCTIONALITY_PLAN.md`.
 - `chi-to-bow-bridge`: CHI to BoW bridge starter. Stack: Verilog, Cocotb, Icarus, integration + **`vlate_bench`** Verilator TB, optional **`uvm_bench`** VCS/UVM, Pandoc/XeLaTeX PDFs. State: `rtl/req-data-sequencing`, dirty. Plan: `docs/PLAN.md`.
@@ -60,6 +63,47 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 - `ucie-cxl-bridge`: UCIe to CXL bridge RTL (Phases 1–6). Stack: Verilog/SystemVerilog, Icarus, Verilator, SymbiYosys. State: `main`, clean. Plan: `doc/PLAN.md`.
 - `ucie_rdi_to_pcie6_pipe7`: UCIe 1.0 RDI ↔ PCIe 6.x / PIPE 7.1 MAC-facing bridge IP (Gen5 + Gen6). Stack: SystemVerilog, Icarus, Verilator. State: `main`, clean. Plan: `PLAN.md` (+ `docs/verification_plan.md`).
 - `uvm_review`: APB byte-wide 32K memory (`apb_mem`) RTL + PyUVM testbench with a license-gated SystemVerilog UVM mirror. Stack: Verilog, cocotb/PyUVM, SystemVerilog UVM, Icarus, Verilator. State: `main`, clean. Plan: `NOTES.md` (no PLAN.md).
+
+## GitHub snapshot (2026-12-07)
+
+What is on GitHub (each repo's default branch), as opposed to the local clones the per-repo
+`Current state` / `Last commit` lines below describe. Taken 2026-12-07 from the GitHub API; kit = the
+`dv-swarm-kit` version recorded in the repo's `.claude/swarm-kit.version`. Each of the 16 kit repos
+carries the hardware-use disclaimer at the top of its README (merged 2026-12-06); `uvm_review` and
+`si5_prep` do not have it yet.
+
+| local folder | GitHub repo | visibility | default branch | latest commit | kit | open PRs |
+|---|---|---|---|---|---|---|
+| `IP-axi-to-2apbs` | [IP-axi-to-2apbs](https://github.com/markrthomas/IP-axi-to-2apbs) | public | `main` | `8a2859f` 2026-12-06 — Merge pull request #49 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `IP-ucie-rdi-to-pcie-pipe` | [IP-ucie-rdi-to-pcie-pipe](https://github.com/markrthomas/IP-ucie-rdi-to-pcie-pipe) | public | `main` | `6f0cbef` 2026-12-06 — Merge pull request #20 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `apb-to-mem-all-py` | [apb-to-mem-all-py](https://github.com/markrthomas/apb-to-mem-all-py) | public | `main` | `52a9f4a` 2026-12-06 — Merge pull request #23 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `apb-to-mem-bazel` | [apb-to-mem-bazel](https://github.com/markrthomas/apb-to-mem-bazel) | public | `main` | `243ce73` 2026-12-06 — Merge pull request #24 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `axi-on-ucie-to-mem` | [axi-on-ucie-to-mem](https://github.com/markrthomas/axi-on-ucie-to-mem) | public | `main` | `f068511` 2026-12-07 — metrics: import 1 Railway run(s) from metrics-data (make railway-impor… | v0.7.3 | 0 |
+| `axi4_to_dfi_ddr` | [axi4_to_dfi_ddr](https://github.com/markrthomas/axi4_to_dfi_ddr) | public | `main` | `e53086a` 2026-12-06 — Merge pull request #35 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `chi-to-bow-bridge` | [chi-to-bow-bridge](https://github.com/markrthomas/chi-to-bow-bridge) | public | `main` | `247c802` 2026-12-06 — Merge pull request #46 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `chi-to-cxl-bridge` | [chi-to-cxl-bridge](https://github.com/markrthomas/chi-to-cxl-bridge) | public | `main` | `6241cab` 2026-12-06 — Merge pull request #32 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `chi-to-ucie-bridge` | [chi-to-ucie-bridge](https://github.com/markrthomas/chi-to-ucie-bridge) | public | `master` | `0c62bfe` 2026-12-06 — Merge pull request #21 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `cxl_lpddr5x_bridge` | [cxl-to-lpddr5x-bridge](https://github.com/markrthomas/cxl-to-lpddr5x-bridge) | public | `main` | `d06459f` 2026-12-06 — Merge pull request #29 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `eth-dj-to-pcie-pipe-bridge` | [eth-dj-to-pcie-pipe-bridge](https://github.com/markrthomas/eth-dj-to-pcie-pipe-bridge) | private | `main` | `bb899d2` 2026-12-07 — metrics: import 1 Railway run(s) from metrics-data (make railway-impor… | v0.7.3 | 0 |
+| `pcie-on-ucie-3d` | [pcie-on-ucie-3d](https://github.com/markrthomas/pcie-on-ucie-3d) | private | `main` | `fe9fe22` 2026-12-07 — metrics: import 2 Railway run(s) from metrics-data (make railway-impor… | v0.7.3 | 0 |
+| `tilelink_to_AXI4` | [tilelink-to-AXI4-bridge](https://github.com/markrthomas/tilelink-to-AXI4-bridge) | public | `main` | `220d011` 2026-12-06 — Merge pull request #27 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `ucie-cxl-bridge` | [ucie-cxl-bridge](https://github.com/markrthomas/ucie-cxl-bridge) | public | `main` | `f289758` 2026-12-06 — Merge pull request #21 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `ucie2-pipe7-bridge` | [ucie2-pipe7-bridge](https://github.com/markrthomas/ucie2-pipe7-bridge) | public | `main` | `4868143` 2026-12-07 — metrics: import 7 Railway run(s) from metrics-data (make railway-impor… | v0.7.4 | 0 |
+| `ucie_rdi_to_pcie6_pipe7` | [ucie-rdi-to-pcie6-pipe7](https://github.com/markrthomas/ucie-rdi-to-pcie6-pipe7) | private | `main` | `508b0d6` 2026-12-06 — Merge pull request #39 from markrthomas/swarm/2026-12-06-hardware-disc… | v0.7.3 | 0 |
+| `dv-swarm-kit` | [dv-swarm-kit](https://github.com/markrthomas/dv-swarm-kit) | public | `main` | `ec66d34` 2026-12-05 — fix(entrypoint): don't re-run CROSSCHECK_TARGET when METRICS_FLOWS has… | (the kit itself) | 0 |
+
+Not captured in this snapshot (the session that took it had no GitHub API access to them): `MiT_capstone_beetle_kill`, `riscv_test_asm_qemu`, `si5_prep`, `snn-crossbar-model`, `uvm_review`.
+`chipyard` and `chisel-playground` are upstream clones. `pc-wsl-github-starter` and
+`eth-dj-pcie-pipe7_1-bridge` are not among the `markrthomas` repositories visible to that session; the
+latter looks like an older local copy of `eth-dj-to-pcie-pipe-bridge`, whose README still carries that
+title (worth checking before relying on it).
+
+**Shared kit and metrics.** All 16 kit repos are on `dv-swarm-kit` v0.7.3, `ucie2-pipe7-bridge` on v0.7.4
+(the only repo the v0.7.4 fix affects). Each has `make metrics` / `make dashboard` (metrics stay off the
+gate). Four repos publish their Railway runs to a `metrics-data` branch — `axi-on-ucie-to-mem`,
+`eth-dj-to-pcie-pipe-bridge`, `pcie-on-ucie-3d`, `ucie2-pipe7-bridge` — and a daily `metrics-import`
+workflow opens a PR there to bring new runs into the committed dashboard. Details:
+[`DV_REPOS_STATUS.md`](DV_REPOS_STATUS.md).
 
 ## Repository notes
 
@@ -176,6 +220,22 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 - Last commit: `bcd8797` — "docs: add development plan (pre-commit, CI matrix, uv lock-file)".
 - **Plan (`docs/PLAN.md`):** Near-term — pre-commit hooks (ruff + mypy), `make check` target, additional CLI commands (`greet`, `env`), WSL detection utility. Medium-term — GitHub Actions matrix (Python 3.11/3.12/3.13 + Windows leg), `uv` lock-file workflow, cookiecutter/template guide. Long-term — Docker dev container, `make release` with changelog, secrets management example, coverage reporting.
 
+### `eth-dj-to-pcie-pipe-bridge`
+
+- Purpose: bridge from an IEEE 802.3dj Ethernet MAC/PCS packet interface (200G/lane PAM4) to a PCIe PIPE 7.1 MAC-facing interface (Gen6, 64 GT/s, PAM4, 256B FLIT mode).
+- Highlights: first cut complete (M0–M7, M8 close-out): Tx + Rx datapaths and the PIPE control plane; five DV environments (Icarus, Verilator C++, SystemC, cocotb + PyUVM, UVM-on-Verilator) agreeing on a shared scenario set via `make crosscheck`; line + branch coverage 90.0% (floor 80%); bind-based SVA; SymbiYosys PDR proofs; seeded random regression (`make rr*`); UPF power intent (authored, not run); kit metrics dashboard with Railway runs imported daily. Open owner decisions in `docs/OPEN_DECISIONS.md`.
+- Current state: `main`, see the GitHub snapshot above.
+- Last commit: `bb899d2` — "metrics: import 1 Railway run(s) from metrics-data (make railway-import) (#89)".
+- **Plan (`docs/PLAN.md`):** §11 progress; handoff in `docs/AGENT_HANDOFF.md`.
+
+### `pcie-on-ucie-3d`
+
+- Purpose: synthesizable PCIe ⇄ UCIe-3D raw-mode adapter that tunnels PCIe 6 256-byte FLITs over a UCIe-3D vertical die-to-die bump interface (UCIe 3.0, raw mode — the protocol owns CRC/retry; 64 GT/s baseline, datapath speed-parametric).
+- Highlights: M7 + M8 complete, at close-out. Five DV environments (iverilog, Verilator C++, SystemC, cocotb, UVM) agree byte-exact with one Python golden model; three TB configs (integrated loopback, PCIe back-to-back, UCIe back-to-back); credit flow control under `-DFLOW_CTRL_OVERRIDE`; four SymbiYosys proofs (prove + cover); UPF + PMU power-aware TB and OSS PD_DP emulation; line coverage 99.6% (floor 99%); seeded random regression; kit metrics dashboard with Railway runs imported daily. CI runs `build-image` + `regress` on PRs and the full 8-job tier with the `full-ci` label.
+- Current state: `main`, see the GitHub snapshot above.
+- Last commit: `fe9fe22` — "metrics: import 2 Railway run(s) from metrics-data (make railway-import) (#33)".
+- **Plan (`docs/PLAN.md`):** milestones M0–M8; live queue in `docs/AGENT_HANDOFF.md`, owner decisions in `docs/OPEN_DECISIONS.md`.
+
 ### `riscv_test_asm_qemu`
 
 - Purpose: RISC-V cross-compile and QEMU bring-up experiments covering core ISA fundamentals.
@@ -219,10 +279,18 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 ### `ucie_rdi_to_pcie6_pipe7`
 
 - Purpose: UCIe 1.0 RDI ↔ **PCIe 6.x / PIPE 7.1 MAC-facing** bridge IP (Gen5 + Gen6) — the bridge plays the MAC/controller role and talks to a PIPE PHY over the SerDes Architecture async interface (8-bit M2P/P2M message bus). Ground-up successor to an earlier UCIe-RDI-to-generic-stub CDC bridge.
-- Highlights: real PIPE 7.1 MAC-facing downstream port; **Gen5 (32 GT/s, 128b/130b)** and **Gen6 (64 GT/s, PAM4 FLIT)** support; phased closure plan executed one numbered item per commit; Item 0 spec cross-check reconciled placeholder constants against the controlled Intel PIPE 7.1 spec; integrated IP complete (cores items 1–15 + integration).
+- Highlights: real PIPE 7.1 MAC-facing downstream port; **Gen5 (32 GT/s, 128b/130b)** and **Gen6 (64 GT/s, PAM4 FLIT)** support; phased closure plan executed one numbered item per commit; Item 0 spec cross-check reconciled placeholder constants against the controlled Intel PIPE 7.1 spec; integrated IP complete — items 0–50 delivered (cores, integration, correctness guards, formal on real RTL, 98.34% DUT line coverage, independent functional coverage, randomized waveform tests, UPF collateral) and the UVM env running license-free on Verilator 5.050 (item 57); next: Phase J register maps (items 51–54), sub-width lanes (55), formal migration (56).
 - Current state: clean working tree on `main`.
 - Last commit: `848d940` — "dv: run the UVM env on open-source Verilator (PLAN item 57) (#30)".
 - **Plan (`PLAN.md` + `docs/verification_plan.md`):** portable phased blueprint (one item per commit) driving the Gen5/Gen6 MAC-facing bridge to closure; verification plan covers the DV strategy.
+
+### `ucie2-pipe7-bridge`
+
+- Purpose: UCIe 2.0 FDI (Flit-Aware D2D Interface) ↔ PCIe PIPE 7.1 MAC-facing bridge (Gen5 + Gen6), verified by two independently authored, cycle-accurate testbenches (PyUVM-on-cocotb and SV UVM-on-Verilator).
+- Highlights: Phases A–I complete (all four FLAGGED spec items resolved, error/recovery paths, Gen6 end to end + rate switch, back-to-back two-bridge integration); byte-identical per-cycle trace cross-check between the two TBs; RTL line coverage 100% with 2 documented Verilator-counting waivers (97.4% unwaived), branch 100%, merged over 14 directed PyUVM tests incl. two block unit tests (`make mac-ctrl-pclk`, `make msgbus-framing`); functional coverage 53/53 bins; SymbiYosys BMC. The Railway batch runs every tier (lint, pyuvm, uvm, trace-compare, fcov, coverage, formal) and publishes metrics.
+- Current state: `main`, see the GitHub snapshot above.
+- Last commit: `4868143` — "metrics: import 7 Railway run(s) from metrics-data (make railway-import) (#74)".
+- **Plan (`PLAN.md` + `docs/phase_j_future_increments.md`):** Phase J future increments; AI handoff in `docs/AI_RESTART.md`.
 
 ### `uvm_review`
 
@@ -234,12 +302,13 @@ Prior sweep (**2026-05-06**) covered: `chi-to-bow-bridge` PR #19 (XeLaTeX/DejaVu
 
 ## Overall observations
 
-- Most of the twenty-one repositories are hardware / verification projects: Verilog/SystemVerilog RTL bridges (AXI, APB, CHI, CXL, UCIe, BoW, LPDDR5X, DFI/DDR, PCIe PIPE, AXI4-Lite slave), an AXI-over-UCIe link to memory with five cross-checking DV environments, pytest- and Bazel-driven derivatives of the `apb_mem` PyUVM bench, Chisel-based TileLink ↔ AXI / TL-C ↔ CHI bridges, the upstream Berkeley **Chipyard** SoC framework, a **Chisel** starter template, and a spiking neural network with four-way RTL cross-check.
+- Most of the twenty-five repositories listed above are hardware / verification projects: Verilog/SystemVerilog RTL bridges (AXI, APB, CHI, CXL, UCIe, BoW, LPDDR5X, DFI/DDR, PCIe PIPE, AXI4-Lite slave), an AXI-over-UCIe link to memory with five cross-checking DV environments, pytest- and Bazel-driven derivatives of the `apb_mem` PyUVM bench, Chisel-based TileLink ↔ AXI / TL-C ↔ CHI bridges, the upstream Berkeley **Chipyard** SoC framework, a **Chisel** starter template, and a spiking neural network with four-way RTL cross-check.
 - `MiT_capstone_beetle_kill` is the sole ML/Python project; `riscv_test_asm_qemu` is the sole bare-metal RISC-V toolchain project; `pc-wsl-github-starter` is the only pure-tooling repo.
 - Most repos track **`main`** / **`master`** in lockstep with their remotes; a few clones carry **untracked** scratch (`NOTES`, sim build dirs, UVM PDFs) — see each section.
 - **Most local repos have plan documents.** Upstream-managed repos (`chipyard`, `chisel-playground`) intentionally rely on upstream roadmaps and don't carry a local `PLAN.md`.
 - **Standard make targets.** Every RTL/DV repo exposes `help lint sim regress coverage formal ci stress clean`, with `help` as the default goal; tiers a repo lacks are `n/a` stubs that exit 0. Run `make audit` here to verify, or `make repos-<target>` to run one target across all repos. See `DV_STANDARDS.md`.
 - **Workspace PDF**: this summary's **`make pdf`** uses the same **XeLaTeX + DejaVu** stack as **`chi-to-bow-bridge`** (`.pandoc-pdf-defaults.yaml` + `.pandoc-header.tex`).
+- **Shared DV kit, metrics and disclaimer.** The 16 kit repos carry `markrthomas/dv-swarm-kit` (agent swarms, `make metrics` / `make dashboard`, daily Railway metrics import) and the not-for-real-hardware disclaimer; status in `DV_REPOS_STATUS.md`, GitHub state in the snapshot above.
 - **Default `make` target** is `update-readme`, which regenerates this file's dynamic facts (repo count, inspected-on date, per-repo `State`, `Current state`, and `Last commit`) from `git`. Hand-curated prose (Purpose / Highlights / Plan) is left untouched.
 
 ## Toolchain notes
