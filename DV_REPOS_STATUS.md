@@ -8,8 +8,9 @@
 > product) unless that project meets the requirements of the standards it is based on: obtaining the
 > specifications under their terms, and any membership, licensing, compliance or conformance testing
 > and certification the standards bodies require. Passing the tests in these repos does not establish
-> compliance with any standard. The material is provided as is, without warranty of any kind. Every
-> repo's README carries the same disclaimer, naming its own standards (merged 2026-12-06).
+> compliance with any standard. The material is provided as is, without warranty of any kind. The README
+> of each of the 16 kit repos carries the same disclaimer, naming its own standards (merged
+> 2026-12-06); `uvm_review`, `si5_prep` and `eth-dj-pcie-pipe7_1-bridge` do not yet.
 
 ## Shared kit: markrthomas/dv-swarm-kit
 
@@ -34,6 +35,7 @@ Railway publishes runs to the `metrics-data` branch in 4 repos today: axi-on-uci
 eth-dj-to-pcie-pipe-bridge, pcie-on-ucie-3d, ucie2-pipe7-bridge. In those, the daily
 `metrics-import` workflow (04:23 Denver) opens a "metrics: import Railway runs" PR with new runs;
 merging it updates the dashboard on `main`. The other 12 skip until Railway publishes for them.
+The first two rounds of import PRs (2026-12-05 and 2026-12-06 runs) are merged in all four repos.
 
 ## Per repo
 
@@ -72,6 +74,7 @@ merging it updates the dashboard on `main`. The other 12 skip until Railway publ
 ## Open / next
 
 - Re-sync the other 15 repos to kit v0.7.4 on their next kit change.
+- `pcie-on-ucie-3d` was missing from the root `Makefile`'s `RTL_REPOS`, `README.md` and `DV_STANDARDS.md`; added 2026-12-07.
 - 12 repos don't publish metrics from Railway yet.
 - 9 repos still have `RR_STATUS=bootstrap` (Swarm B builds their random regression on first run).
 - Locally, `make ci` assumes the pinned toolchain (e.g. axi-on-ucie-to-mem pins Verilator 5.048).
